@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONYX Exterior Cleaning & Restoration | Professional Exterior Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap');
+    
+    :root {
+      --onyx-black: #0a0a0a;
+      --accent-blue: #2563eb;
+      --accent-yellow: #f3af00;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .heading-font {
+      font-family: 'Poppins', 'Inter', system_ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-link {
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: #2563eb;
+    }
+
+    .service-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .section-heading {
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .service-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+    }
+
+    .trust-badge {
+      transition: all 0.2s ease;
+    }
+
+    .nav-active {
+      color: #2563eb;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-active:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #2563eb;
+    }
+
+    .nav-link:hover {
+      color: #2563eb;
+    }
+
+    .estimate-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .estimate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px -3px rgb(250 204 21 / 0.3), 0 4px 6px -4px rgb(250 204 21 / 0.3);
+    }
+
+    .modal {
+      animation: modalPop 0.2s ease-out forwards;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .service-img {
+      height: 118px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] overflow-x-hidden">
+  <!-- TOP NAV -->
+  <nav class="bg-white text-[#111111] border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="px-8 h-28 flex items-center justify-between">
+        <!-- Logo + Licensed badge (moved immediately to the right of the logo) -->
+        <div class="flex items-center gap-x-4 mr-3 lg:mr-6">
+          <img src="Logo.png" alt="ONYX Exterior Cleaning & Restoration" class="h-24 lg:h-28 w-auto max-w-[240px] lg:max-w-[300px] drop-shadow-2xl" />
+          
+          <!-- American Flag + LICENSED & INSURED - now right next to the logo -->
+          <div class="hidden lg:flex items-center gap-x-2 pl-4 border-l border-gray-300">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='13' viewBox='0 0 18 13'%3E%3Crect width='18' height='13' fill='%23B22234'/%3E%3Cpath d='M0 2.166h18M0 4.333h18M0 6.5h18M0 8.666h18M0 10.833h18' stroke='%23fff' stroke-width='1'/%3E%3Crect width='7.2' height='6.5' fill='%233C3B6E'/%3E%3C/svg%3E" 
+                 alt="US Flag" class="h-6 w-auto">
+            <span class="text-sm font-bold tracking-[0.5px] text-[#444]">LICENSED &amp; INSURED</span>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-x-8 text-sm">
+          <a href="#home" class="nav-link nav-active text-[#111] font-medium tracking-wide text-sm">HOME</a>
+          
+          <!-- Services Dropdown -->
+          <div class="relative group" id="services-dropdown">
+            <button onclick="toggleServicesDropdown()" class="nav-link flex items-center gap-x-1 text-[#111] font-medium tracking-wide text-sm">
+              SERVICES
+              <i class="fa-solid fa-chevron-down text-xs ml-0.5 transition-transform group-hover:rotate-180"></i>
+            </button>
+            <!-- Dropdown -->
+            <div id="services-menu" 
+                 class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 w-[620px] bg-white shadow-2xl border border-gray-100 rounded-2xl pt-3 pb-3 px-2 z-50">
+              <div class="grid grid-cols-2 gap-x-1 text-sm">
+                <a href="house-washing.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-home w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">House Washing</span>
+                </a>
+                <a href="roof-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-house-chimney w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Roof Cleaning</span>
+                </a>
+                <a href="driveway-sealing.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-road w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Driveway Sealing</span>
+                </a>
+                <a href="window-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-window-maximize w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Window Cleaning</span>
+                </a>
+                <a href="gutter-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-water w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Gutter Cleaning</span>
+                </a>
+                <a href="gutter-brightening.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-sun w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Gutter Brightening</span>
+                </a>
+                <a href="deck-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-th-large w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Deck Cleaning</span>
+                </a>
+                <a href="deck-staining.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-brush w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Deck Staining</span>
+                </a>
+                <a href="fence-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-border-all w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Fence Cleaning</span>
+                </a>
+                <a href="fence-staining.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-paint-brush w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Fence Staining</span>
+                </a>
+                <a href="oxidation-removal.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-magic w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Oxidation Removal</span>
+                </a>
+                <a href="patio-furniture-winterization.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-couch w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Patio Furniture Winterization</span>
+                </a>
+                <a href="can-cleaning.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-trash w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Can Cleaning</span>
+                </a>
+                <a href="additional-services.html" onclick="closeServicesDropdown()" class="flex items-center gap-3 px-4 py-[9px] hover:bg-gray-50 rounded-xl text-[#111] hover:text-[#111]">
+                  <i class="fa-solid fa-ellipsis-h w-4 text-[#2563eb]"></i>
+                  <span class="font-medium">Additional Services</span>
+                </a>
+              </div>
+              <div class="mt-2 mx-2 pt-3 border-t flex justify-center">
+                <a href="#services" onclick="closeServicesDropdown()" 
+                   class="text-xs font-semibold tracking-wider bg-[#0a0a0a] hover:bg-black text-white px-5 py-2 rounded-lg flex items-center gap-2">
+                  VIEW ALL SERVICES <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="about-us.html" class="nav-link text-[#111] font-medium tracking-wide text-sm">ABOUT US</a>
+          <a href="reviews.html" class="nav-link text-[#111] font-medium tracking-wide text-sm">REVIEWS</a>
+          <a href="gallery.html" class="nav-link text-[#111] font-medium tracking-wide text-sm">GALLERY</a>
+
+        </div>
+
+        <!-- Right side actions -->
+        <div class="hidden lg:flex items-center gap-x-4">
+          <!-- Free Estimate Button -->
+          <button onclick="openEstimateModal()"
+                  class="estimate-btn bg-[#f3af00] hover:bg-[#eab308] text-[#111111] font-bold text-base tracking-[0.5px] px-6 py-2.5 rounded-lg flex items-center gap-x-2 shadow-sm">
+            FREE ESTIMATE
+          </button>
+
+          <!-- Phone / Call link -->
+          <a href="tel:5055556789" class="flex items-center gap-x-2 text-sm hover:text-[#2563eb] transition-colors border border-gray-300 hover:border-gray-400 px-4 py-2 rounded-lg">
+            <i class="fa-solid fa-phone text-[#2563eb]"></i>
+            <span class="font-semibold tracking-wide">(505) 555-6789</span>
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-[#111] text-2xl w-10 h-10 flex items-center justify-center">
+          <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200 px-6 py-5 text-sm">
+      <div class="flex flex-col gap-y-1">
+        <a href="#home" onclick="toggleMobileMenu()" class="py-2.5 px-1 text-[#111] font-medium">HOME</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="py-2.5 px-1 text-[#111] font-medium">SERVICES</a>
+        <a href="about-us.html" onclick="toggleMobileMenu()" class="py-2.5 px-1 text-[#111] font-medium">ABOUT US</a>
+        <a href="reviews.html" onclick="toggleMobileMenu()" class="py-2.5 px-1 text-[#111] font-medium">REVIEWS</a>
+        <a href="gallery.html" onclick="toggleMobileMenu()" class="py-2.5 px-1 text-[#111] font-medium">GALLERY</a>
+        
+        <div class="h-px bg-gray-200 my-2"></div>
+        
+        <button onclick="toggleMobileMenu(); openEstimateModal();" 
+                class="mt-1 w-full bg-[#f3af00] text-[#111] font-bold tracking-wider py-3 rounded-lg text-sm">
+          FREE ESTIMATE
+        </button>
+        
+        <a href="tel:5055556789" class="flex justify-center items-center gap-2 py-3 text-[#111]">
+          <i class="fa-solid fa-phone text-[#2563eb]"></i>
+          <span class="font-semibold">(505) 555-6789</span>
+        </a>
+        <div class="flex justify-center text-[10px] text-[#555] tracking-wider pt-1">
+          <div class="flex items-center gap-1.5 border-l border-gray-300 pl-2 ml-1">
+            <span class="text-sm">🇺🇸</span> <span class="font-bold">LICENSED &amp; INSURED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="bg-[#0a0a0a] text-white relative">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:min-h-[620px]">
+        
+        <!-- Left text panel -->
+        <div class="lg:col-span-5 xl:col-span-5 px-8 lg:pl-12 xl:pl-16 2xl:pl-20 pt-10 pb-8 lg:pt-14 lg:pb-10 flex flex-col justify-center relative z-10 bg-[#0a0a0a]">
+          <div class="max-w-[460px]">
+            <!-- Big headline -->
+            <h1 class="heading-font text-[64px] lg:text-[74px] xl:text-[84px] leading-[0.92] font-black tracking-[-3px] [text-shadow:0_4px_10px_rgba(0,0,0,0.5)]">
+              <span class="text-white">CLEAN.</span><br>
+              <span class="text-[#3b82f6]">RESTORE.</span><br>
+              <span class="text-[#f3af00]">PROTECT.</span>
+            </h1>
+
+            <p class="mt-5 text-[15px] leading-relaxed text-white/80 max-w-[380px]">
+              Professional exterior cleaning and restoration that enhances curb appeal and protects 
+              your property for years to come.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-7">
+              <button onclick="openEstimateModal()"
+                      class="estimate-btn inline-flex items-center justify-center gap-2 bg-[#f3af00] hover:bg-[#eab308] active:bg-[#d4a80f] text-[#111111] font-extrabold tracking-[0.6px] text-sm px-7 py-[13px] rounded-lg">
+                GET A FREE ESTIMATE 
+                <i class="fa-solid fa-arrow-right text-base -ml-0.5"></i>
+              </button>
+              
+              <a href="tel:5055556789"
+                 class="inline-flex items-center justify-center gap-2 border border-white/70 hover:bg-white/10 active:bg-white/5 transition-colors text-sm font-semibold tracking-[0.4px] px-6 py-[13px] rounded-lg">
+                <i class="fa-solid fa-phone"></i>
+                <span>CALL (505) 555-6789</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right hero image -->
+        <div class="lg:col-span-7 xl:col-span-7 relative min-h-[380px] lg:min-h-full">
+          <img src="images/hero.jpg" alt="Beautiful large home with Onyx truck parked in driveway at dusk - Onyx Exterior Cleaning & Restoration"
+               class="absolute inset-0 w-full h-full object-cover lg:rounded-bl-[72px]"
+               style="object-position: 70% center;">
+          
+          <!-- Bottom fade on the photo itself (milder now that trust bar is separate) -->
+          <div class="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent lg:rounded-bl-[72px]"></div>
+        </div>
+      </div>
+
+      <!-- Trust badges bar - positioned to span the bottom of the hero like in the reference photo -->
+      <div class="border-t border-white/10 py-3.5 px-6 lg:px-10 relative z-10">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-[10px]">
+            <div class="flex items-center gap-x-2 text-white/80">
+              <i class="fa-solid fa-check-circle text-emerald-400"></i>
+              <span class="font-medium tracking-wide">LICENSED &amp; INSURED</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-white/80">
+              <i class="fa-solid fa-star text-[#f3af00]"></i>
+              <span class="font-medium tracking-wide">SATISFACTION GUARANTEED</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-white/80">
+              <i class="fa-solid fa-calendar-check text-[#f3af00]"></i>
+              <span class="font-medium tracking-wide">FREE ESTIMATES</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="max-w-screen-2xl mx-auto pt-9 pb-12 px-6 lg:px-10">
+    <div class="text-center mb-6">
+      <h2 class="section-heading tracking-[-0.5px] font-extrabold">
+        COMPLETE <span class="text-[#2563eb]">EXTERIOR</span> CLEANING &amp; RESTORATION
+      </h2>
+    </div>
+
+    <!-- Services Grid - matches the template exactly -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 2xl:grid-cols-7 gap-3.5">
+      
+      <!-- 1 -->
+      <a href="house-washing.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/2.jpg" alt="House Washing" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-home text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">HOUSE WASHING</span>
+        </div>
+      </a>
+
+      <!-- 2 -->
+      <a href="roof-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/3.jpg" alt="Roof Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-house-chimney text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">ROOF CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 3 -->
+      <a href="driveway-sealing.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/4.jpg" alt="Driveway Sealing" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-road text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">DRIVEWAY SEALING</span>
+        </div>
+      </a>
+
+      <!-- 4 -->
+      <a href="window-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/8.jpg" alt="Window Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-window-maximize text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">WINDOW CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 5 -->
+      <a href="gutter-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/6.jpg" alt="Gutter Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-water text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">GUTTER CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 6 -->
+      <a href="gutter-brightening.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/6.jpg" alt="Gutter Brightening" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-sun text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">GUTTER BRIGHTENING</span>
+        </div>
+      </a>
+
+      <!-- 7 -->
+      <a href="deck-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/5.jpg" alt="Deck Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-th-large text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">DECK CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 8 -->
+      <a href="deck-staining.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/5.jpg" alt="Deck Staining" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-brush text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">DECK STAINING</span>
+        </div>
+      </a>
+
+      <!-- 9 -->
+      <a href="fence-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/7.jpg" alt="Fence Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-border-all text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">FENCE CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 10 -->
+      <a href="fence-staining.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/7.jpg" alt="Fence Staining" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-paint-brush text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">FENCE STAINING</span>
+        </div>
+      </a>
+
+      <!-- 11 -->
+      <a href="oxidation-removal.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/11.jpg" alt="Oxidation Removal" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-magic text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">OXIDATION REMOVAL</span>
+        </div>
+      </a>
+
+      <!-- 12 -->
+      <a href="patio-furniture-winterization.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/10.jpg" alt="Patio Furniture Winterization" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-couch text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">PATIO FURNITURE WINTERIZATION</span>
+        </div>
+      </a>
+
+      <!-- 13 -->
+      <a href="can-cleaning.html" class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden block">
+        <img src="images/9.jpg" alt="Can Cleaning" class="service-img">
+        <div class="px-3.5 py-3 flex items-center gap-x-2.5 bg-[#0f0f0f]">
+          <i class="fa-solid fa-trash text-[#f3af00] text-lg w-5"></i>
+          <span class="service-label">CAN CLEANING</span>
+        </div>
+      </a>
+
+      <!-- 14 - More -->
+      <a href="additional-services.html" 
+         class="service-card bg-[#0f0f0f] text-white rounded-2xl shadow overflow-hidden flex flex-col cursor-pointer hover:ring-1 hover:ring-[#f3af00]/60">
+        <div class="flex-1 flex items-center justify-center bg-[#181818] px-4 py-4 text-center">
+          <div>
+            <div class="text-4xl text-white/30 mb-1">
+              <i class="fa-solid fa-ellipsis-h"></i>
+            </div>
+            <span class="font-black text-2xl tracking-tighter text-white/90">... &amp; MORE!</span>
+          </div>
+        </div>
+        <div class="px-3.5 py-3.5 bg-[#0f0f0f] text-center">
+          <span class="text-xs font-bold tracking-widest text-white/80">ASK US ABOUT<br>ADDITIONAL SERVICES</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE ONYX -->
+  <section class="bg-[#0a0a0a] text-white py-10">
+    <div class="max-w-screen-2xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-6">
+        <h3 class="font-bold tracking-[1px] text-sm text-white/60">WHY CHOOSE ONYX?</h3>
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-7 gap-x-4 text-center">
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-shield-halved text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">LICENSED &amp; INSURED</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">Fully licensed &amp; insured for your peace of mind.</div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-user-tie text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">PROFESSIONAL</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">We offer a quality experience from quote to completion.</div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-tools text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">CUTTING EDGE EQUIPMENT</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">Industry-leading equipment for superior results.</div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-leaf text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">BEST PRACTICES</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">Industry leading practices protect your property.</div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-thumbs-up text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">SATISFACTION GUARANTEED</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">We're not happy until you are.</div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-dollar-sign text-[#f3af00]"></i>
+          </div>
+          <div class="font-bold text-sm tracking-wide">FREE ESTIMATES</div>
+          <div class="text-white/60 text-xs mt-1 leading-snug max-w-[150px]">Fast, friendly &amp; no-obligation quotes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- FREE ESTIMATE MODAL -->
+  <div id="estimate-modal" onclick="if (event.target.id === 'estimate-modal') closeEstimateModal()" 
+       class="hidden fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="modal bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="px-6 pt-6 pb-4 bg-[#0a0a0a] text-white flex items-center justify-between">
+        <div>
+          <div class="font-bold text-xl tracking-tight">Get Your Free Estimate</div>
+          <div class="text-xs text-white/60">Response within 4 hours • No obligation</div>
+        </div>
+        <button onclick="closeEstimateModal()" class="text-white/70 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="modal-form-content">
+        <form id="estimate-form" onsubmit="submitEstimateForm(event)" class="px-6 py-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">FULL NAME</label>
+              <input type="text" id="full-name" required 
+                     class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-xl px-4 py-2.5 text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">PHONE NUMBER</label>
+              <input type="tel" id="phone" required placeholder="(505) 555-1234"
+                     class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-xl px-4 py-2.5 text-sm outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">EMAIL</label>
+              <input type="email" id="email" required 
+                     class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-xl px-4 py-2.5 text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">ZIP CODE</label>
+              <input type="text" id="zip" required value="87111" 
+                     class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-xl px-4 py-2.5 text-sm outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">SERVICE NEEDED</label>
+            <select id="service" required
+                    class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-xl px-4 py-2.5 text-sm outline-none bg-white">
+              <option value="">Select a service...</option>
+              <option>House Washing</option>
+              <option>Roof Cleaning</option>
+              <option>Driveway Sealing</option>
+              <option>Window Cleaning</option>
+              <option>Gutter Cleaning &amp; Brightening</option>
+              <option>Deck Cleaning &amp; Staining</option>
+              <option>Fence Cleaning &amp; Staining</option>
+              <option>Oxidation Removal</option>
+              <option>Patio Furniture Winterization</option>
+              <option>Can Cleaning</option>
+              <option>Multiple Services / Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold tracking-wider text-zinc-500 block mb-1">ADDITIONAL DETAILS (OPTIONAL)</label>
+            <textarea id="message" rows="3" placeholder="Tell us about your home, square footage, or any problem areas..."
+                      class="w-full border border-zinc-200 focus:border-[#2563eb] rounded-2xl px-4 py-2.5 text-sm outline-none resize-y"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit"
+                    class="w-full py-[13px] rounded-lg font-extrabold bg-[#f3af00] hover:bg-[#eab308] text-[#111111] text-sm tracking-[0.75px]">
+              REQUEST MY FREE ESTIMATE
+            </button>
+            <p class="text-center text-[10px] text-zinc-400 mt-2.5">We respect your time. No spam, ever.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="modal-success-content" class="hidden px-6 py-8 text-center">
+        <div class="mx-auto w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-check text-emerald-600 text-4xl"></i>
+        </div>
+        <div class="font-bold text-2xl tracking-tight">Thank you!</div>
+        <p class="text-zinc-600 mt-1.5 max-w-[260px] mx-auto">Your estimate request has been received. One of our team members will contact you within 4 hours.</p>
+        
+        <div class="mt-6 flex justify-center gap-3">
+          <button onclick="closeEstimateModal()" 
+                  class="px-7 py-2 text-sm font-semibold border border-zinc-300 rounded-lg hover:bg-zinc-50">DONE</button>
+          <a href="tel:5055556789" 
+             class="px-7 py-2 text-sm font-semibold bg-[#111] text-white rounded-lg">CALL US NOW</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind script configuration
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent-yellow', '#f3af00');
+    }
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    // Services dropdown (desktop)
+    let servicesOpen = false;
+
+    function toggleServicesDropdown() {
+      const menu = document.getElementById('services-menu');
+      servicesOpen = !servicesOpen;
+      
+      if (servicesOpen) {
+        menu.classList.remove('hidden');
+        menu.classList.add('block');
+      } else {
+        menu.classList.add('hidden');
+        menu.classList.remove('block');
+      }
+    }
+
+    function closeServicesDropdown() {
+      const menu = document.getElementById('services-menu');
+      menu.classList.add('hidden');
+      menu.classList.remove('block');
+      servicesOpen = false;
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('services-dropdown');
+      const menu = document.getElementById('services-menu');
+      if (!dropdown.contains(e.target) && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        servicesOpen = false;
+      }
+    });
+
+    // Estimate Modal
+    function openEstimateModal() {
+      const modal = document.getElementById('estimate-modal');
+      const formContent = document.getElementById('modal-form-content');
+      const successContent = document.getElementById('modal-success-content');
+      
+      formContent.classList.remove('hidden');
+      successContent.classList.add('hidden');
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      
+      // Focus first input
+      setTimeout(() => {
+        document.getElementById('full-name').focus();
+      }, 120);
+    }
+
+    function closeEstimateModal() {
+      const modal = document.getElementById('estimate-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+
+    function submitEstimateForm(e) {
+      e.preventDefault();
+      
+      const formContent = document.getElementById('modal-form-content');
+      const successContent = document.getElementById('modal-success-content');
+      
+      // Simple validation already handled by required attributes
+      // In a real site this would POST to a backend / email service
+      formContent.classList.add('hidden');
+      successContent.classList.remove('hidden');
+      
+      // Optional: log to console for demo
+      console.log('%c[Onyx] Estimate request submitted (demo)', 'color:#666');
+      
+      // Reset form fields for next time
+      setTimeout(() => {
+        const form = document.getElementById('estimate-form');
+        if (form) form.reset();
+      }, 800);
+    }
+
+    // Keyboard support: ESC closes modals + dropdowns
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('estimate-modal');
+        if (!modal.classList.contains('hidden')) {
+          closeEstimateModal();
+        } else {
+          // close dropdowns
+          const menu = document.getElementById('services-menu');
+          if (menu) menu.classList.add('hidden');
+          const mobile = document.getElementById('mobile-menu');
+          if (mobile && !mobile.classList.contains('hidden')) {
+            mobile.classList.add('hidden');
+            document.getElementById('mobile-menu-icon').classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      }
+    });
+
+    // Smooth scroll for all anchor links
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            const navHeight = 64;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - navHeight;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+              document.getElementById('mobile-menu-icon').classList.replace('fa-times', 'fa-bars');
+            }
+          }
+        });
+      });
+    }
+
+    // Add slight active state to nav on scroll (visual polish)
+    function initNavScrollSpy() {
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+      const sections = [...navLinks].map(link => {
+        const id = link.getAttribute('href').substring(1);
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      if (!sections.length) return;
+
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 120;
+        
+        let current = '';
+        sections.forEach(section => {
+          if (scrollPos >= section.offsetTop) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('nav-active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('nav-active');
+          }
+        });
+      }, { passive: true });
+    }
+
+    // Bonus: clicking the logo scrolls to top
+    function initLogoClick() {
+      const logo = document.querySelector('nav img[alt*="ONYX"]');
+      if (logo) {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    // Initialize everything
+    function initializeWebsite() {
+      initTailwind();
+      initSmoothScroll();
+      initNavScrollSpy();
+      initLogoClick();
+
+      // Preload hero image hint (already in DOM)
+      console.log('%c[Onyx] Website initialized — replica of provided template photo.', 'color:#888');
+      
+      // Demo hint in console
+      // console.log('%cTip: Click FREE ESTIMATE or any service CTA to test the modal.', 'color:#aaa');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initializeWebsite);
+    
+    // Expose a couple helpers for easy debugging / future extension
+    window.OnyxSite = {
+      openEstimate: () => openEstimateModal(),
+      closeEstimate: () => closeEstimateModal()
+    };
+  </script>
+</body>
+</html>
